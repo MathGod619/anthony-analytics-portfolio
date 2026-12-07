@@ -65,3 +65,13 @@ body{background:var(--paper);color:var(--ink)}nav{padding:18px 32px}nav .brand{l
 .folio-caption .card-skill{font:600 .72rem/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#5b4bb5;margin:0 0 6px}
 @media(max-width:560px){.hero-stats{grid-template-columns:1fr;gap:6px}.hero-stats div{display:flex;align-items:baseline;gap:10px;padding:9px 12px}.hero-stats dd{margin:0}}
 @media(max-width:440px){.folio-caption .card-skill{font-size:.62rem}}
+
+/* Hero photo */
+.fields-hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,24vw,300px);column-gap:clamp(24px,4vw,56px);align-items:start}
+.fields-hero .fields-intro{grid-column:1;grid-row:1}
+.fields-hero .fields-covers{grid-column:1/-1;grid-row:2}
+.hero-photo{grid-column:2;grid-row:1;align-self:center;width:100%;height:auto;aspect-ratio:525/600;object-fit:cover;border-radius:16px;border:1px solid #5d5c71;box-shadow:12px 12px 0 #c9ef9e33}
+@media(max-width:760px){.fields-hero{grid-template-columns:minmax(0,1fr) 96px;column-gap:14px}.hero-photo{width:96px;height:96px;aspect-ratio:1;border-radius:50%;object-position:50% 22%;align-self:start;box-shadow:none;border:2px solid #c9ef9e}}
+@media(max-width:440px){.fields-hero{grid-template-columns:minmax(0,1fr) 72px}.hero-photo{width:72px;height:72px}}
+@media(max-width:760px){.fields-hero{display:block;position:relative}.hero-photo{position:absolute;top:clamp(16px,3vw,24px);right:clamp(16px,3vw,24px);width:88px;height:88px}.fields-intro .discipline,.fields-intro h1{padding-right:100px}}
+@media(max-width:440px){.hero-photo{width:68px;height:68px}.fields-intro .discipline,.fields-intro h1{padding-right:78px}}
