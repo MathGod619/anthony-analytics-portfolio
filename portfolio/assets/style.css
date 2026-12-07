@@ -75,3 +75,7 @@ body{background:var(--paper);color:var(--ink)}nav{padding:18px 32px}nav .brand{l
 @media(max-width:440px){.fields-hero{grid-template-columns:minmax(0,1fr) 72px}.hero-photo{width:72px;height:72px}}
 @media(max-width:760px){.fields-hero{display:block;position:relative}.hero-photo{position:absolute;top:clamp(16px,3vw,24px);right:clamp(16px,3vw,24px);width:88px;height:88px}.fields-intro .discipline,.fields-intro h1{padding-right:100px}}
 @media(max-width:440px){.hero-photo{width:68px;height:68px}.fields-intro .discipline,.fields-intro h1{padding-right:78px}}
+
+/* Background line inside the hero */
+.fields-intro p.hero-bio{font-size:.95rem;line-height:1.6;color:#b9b7cf;max-width:66ch;margin:0 0 16px}
+@media(max-width:440px){.fields-intro p.hero-bio{font-size:.88rem}}
