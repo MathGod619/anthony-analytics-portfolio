@@ -1,1 +1,26 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GUESSTIMATE! | Anthony Putaro</title><link rel="stylesheet" href="assets/style.css"></head><body><nav aria-label="Main"><a class="brand" href="index.html">Anthony Putaro<b>.</b></a><div class="links"><a href="index.html#education">Education</a><a href="index.html#games">Games</a><a href="index.html#music">Music</a><a href="github.html">GitHub</a></div></nav><main><article class="article"><p class="eyebrow">Python &amp; SQLite</p><h1>GUESSTIMATE!</h1><p class="lede">In my daily estimation game, every player gets the same ten questions. When two players finish with the same score, the leaderboard still needs an answer for each of them.</p><figure class="case-screen"><a href="assets/screens/guesstimate.webp"><img src="assets/screens/guesstimate.webp" width="400" height="604" alt="The rocket on its launchpad in the GUESSTIMATE! game."></a><figcaption>The rocket panel at the start of the public game. <a href="assets/screens/guesstimate.webp">View full size</a></figcaption></figure><h2>What counts for rank?</h2><p>The Python service asks SQLite for completed runs on the selected day. It orders them by score, then finish time, then a stable run ID. The public board shows the top 50. A second query uses ROW_NUMBER() across all eligible runs before looking up one player, so someone outside the top 50 can still see their place.</p><h2>A check with synthetic scores</h2><p>In a local replay of the ranking query, three completed runs scored 900. The earlier finisher placed first. The two with identical finish times were ordered by run ID. An unfinished run scoring 1,000 and a run from the prior day were both excluded. A separate player ranked 57th.</p><p><a href="https://guess.seshrecs.com">Play GUESSTIMATE!</a></p><p><a href="index.html#projects">Explore my other projects</a></p></article></main><footer><span>Anthony Putaro · San Diego</span><a href="evidence.html">Sources and project credits</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GUESSTIMATE! | Anthony Putaro</title><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<nav aria-label="Main"><a class="brand" href="index.html">Anthony Putaro<b>.</b></a><div class="links"><a href="index.html#analytics">Analytics</a><a href="index.html#education">Education</a><a href="index.html#more">Games &amp; music</a><a href="index.html#contact">Contact</a></div></nav>
+<main><article class="article">
+<p><a href="index.html#analytics">← Analytics</a></p>
+<p class="eyebrow">SQL · Python · SQLite</p>
+<h1>GUESSTIMATE!: ranking players fairly</h1>
+<p class="lede">In my daily estimation game, everyone answers the same ten questions. Ties are common, and every player still needs a clear place on the board.</p>
+<div class="case-steps"><div><strong>Question</strong><p>How should tied players be ranked, and how does someone outside the top 50 find their place?</p></div><div><strong>Data</strong><p>Completed runs stored in SQLite, each with a score, finish time and run ID.</p></div><div><strong>Approach</strong><p>SQL ordering with tie-breakers and a <code>ROW_NUMBER()</code> window function.</p></div></div>
+<figure class="case-screen"><a href="assets/screens/guesstimate.webp"><img src="assets/screens/guesstimate.webp" width="400" height="604" alt="The rocket on its launchpad in the GUESSTIMATE! game."></a><figcaption>The rocket panel at the start of the public game. <a href="assets/screens/guesstimate.webp">View full size</a></figcaption></figure>
+<h2>Deciding who counts</h2>
+<p>Only completed runs from the selected day are eligible. An unfinished run doesn’t rank, even with a higher score, and yesterday’s runs never leak into today’s board.</p>
+<h2>Breaking ties</h2>
+<p>Runs are ordered by score, then by finish time, then by a stable run ID, so the same data always produces the same ranking. The public board shows the top 50.</p>
+<h2>Finding your own place</h2>
+<p>A second query numbers every eligible run with <code>ROW_NUMBER()</code> before looking up one player. Someone in 57th place still sees exactly where they stand.</p>
+<h2>Testing the logic</h2>
+<p>I tested the query with made-up scores: three runs tied at 900, an unfinished run scoring 1,000, and a run from the previous day. The earliest finisher ranked first, exact ties fell back to run ID, and both ineligible runs were excluded.</p>
+<p><a class="button" href="https://guess.seshrecs.com">Play GUESSTIMATE!</a></p>
+<p><a href="index.html#analytics">← Analytics</a></p>
+</article></main>
+<footer><span>Anthony Putaro · San Diego</span><a href="index.html#contact">Contact</a></footer>
+</body>
+</html>

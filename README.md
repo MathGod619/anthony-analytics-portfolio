@@ -1,6 +1,6 @@
 # Anthony Putaro’s portfolio
 
-Explore the [portfolio](portfolio/index.html) and the [project guide](portfolio/github.html). The site covers education, games and music, with illustrated walkthroughs of SESH Records, Pixel Rave and GROOVR Studio. Project credits describe the use of AI tools and how the work was verified.
+Data and analytics portfolio. Start with the [home page](portfolio/index.html): case studies on metric design (Tovik), SQL ranking (GUESSTIMATE!), modeling (the first-car exhibition) and data quality (SESH Records), plus classroom tools, games and music software.
 
 ## Local preview
 
