@@ -2,21 +2,27 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Epsilon | Anthony Putaro</title><link rel="stylesheet" href="assets/style.css"></head>
 <body>
-<nav aria-label="Main"><a class="brand" href="index.html">Anthony Putaro<b>.</b></a><div class="links"><a href="index.html#analytics">Analytics</a><a href="index.html#education">Education</a><a href="index.html#more">Games &amp; music</a><a href="index.html#contact">Contact</a></div></nav>
+<nav aria-label="Main"><a class="brand" href="index.html">Anthony Putaro<b>.</b></a><div class="links"><a href="index.html#ai">AI systems</a><a href="index.html#analytics">Analytics</a><a href="index.html#education">Education</a><a href="index.html#more">Games &amp; music</a><a href="index.html#contact">Contact</a></div></nav>
 <main><article class="article">
-<p><a href="index.html#analytics">← Analytics</a></p>
-<p class="eyebrow">Assessment data</p>
-<h1>Epsilon: flagging scores that need a human</h1>
-<p class="lede">Which answers can a computer score on its own, and which need a teacher?</p>
+<p><a href="index.html#ai">← AI systems</a></p>
+<p class="eyebrow">AI system · Education</p>
+<h1>Epsilon: AI-assisted grading with a teacher in charge</h1>
+<p class="lede">I designed and built Epsilon for my own classes. AI drafts assignments and hints, a math engine checks the answers, and a teacher approves anything a student sees.</p>
 <div class="case-steps"><div><strong>Question</strong><p>Which scores can be trusted automatically, and which need review?</p></div><div><strong>Data</strong><p>Assignment responses that mix objective answers with written reasoning.</p></div><div><strong>Approach</strong><p>Score what’s objective and flag written work and uncertain math equivalence for a teacher.</p></div></div>
 <figure class="case-screen"><a href="assets/screens/epsilon.webp" aria-label="View the Epsilon screenshot at full size"><img src="assets/screens/epsilon.webp" width="1596" height="711" alt="A draft math question in Epsilon’s assignment editor, with response settings and a teacher preview."></a><figcaption>Teacher view of a sample Algebra 2 assignment. <a href="assets/screens/epsilon.webp">View full size</a></figcaption></figure>
 <h2>The problem</h2>
 <p>Teachers assign a mix of objective questions and written reasoning. An automatic score is only useful if the teacher knows when not to trust it. For example, <code>2(x+1)</code> and <code>2x+2</code> are the same answer, but harder cases aren’t always clear-cut.</p>
 <h2>Keeping the flag with the score</h2>
 <p>Each calculated score carries a review flag for written responses and uncertain equivalence, so teachers can see exactly which scores still need their attention. Teachers and students get separate views, and answer keys are removed from the student’s.</p>
+<h2>Where the AI fits</h2>
+<p>A teacher can upload a PDF or write a prompt, and a language model drafts the assignment as structured JSON. The draft stays private until the teacher reviews and publishes it. Student hints come from a local model through Ollama, and each hint is checked so it doesn’t give away the answer.</p>
+<h2>Checking the math</h2>
+<p>Answers are compared with SymPy rather than by matching text, so equivalent forms like <code>2(x+1)</code> and <code>2x+2</code> are scored the same. When the engine can’t decide, the score is flagged for a teacher.</p>
+<h2>How it’s built</h2>
+<p>Node.js and PostgreSQL, with Google sign-in and Google Classroom integration. Each submission is saved as a snapshot that can’t be changed later, and edits made against an out-of-date version are rejected instead of overwriting newer work. It runs in Docker behind Caddy with encrypted backups.</p>
 <h2>Testing</h2>
 <p>Tests cover answer-key removal, scoring and review flags.</p>
-<p><a href="index.html#analytics">← Analytics</a></p>
+<p><a href="index.html#ai">← AI systems</a></p>
 </article></main>
 <footer><span>Anthony Putaro · San Diego</span><a href="index.html#contact">Contact</a></footer>
 </body>
