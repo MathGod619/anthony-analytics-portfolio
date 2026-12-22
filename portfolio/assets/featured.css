@@ -21,5 +21,5 @@
 @media(max-width:760px){.project-wall{grid-template-columns:1fr}.work-tile video{aspect-ratio:1.85}.spotlight>div:first-child{font-size:.86rem}.profile-banner p{font-size:.78rem}.quick-links{gap:8px}.quick-links a{font-size:.88rem;padding:10px}.fields-intro h2{padding-right:90px}}
 .work-tile:nth-child(1) video{object-position:50% 20%}
 .work-tile:nth-child(3) video{object-position:50% 70%}
-.work-tile:nth-child(4) video{object-position:50% 34%}
+.work-tile:nth-child(4) video{object-fit:contain;background:#160d07}
 @media(max-width:380px){.spotlight>div:first-child{gap:6px;font-size:.78rem}.spotlight h2{font-size:1.35rem}}
