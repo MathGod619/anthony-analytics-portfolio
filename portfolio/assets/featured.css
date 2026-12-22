@@ -1,0 +1,25 @@
+.profile-banner,.spotlight>div:first-child,.quick-links{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.profile-banner{margin:12px 0 26px;padding:clamp(20px,2.4vw,36px);background:#191a2e;color:white;border-radius:18px;line-height:1.45}
+.profile-banner p{margin:0;font:600 .9rem/1.5 monospace;color:#d3c3ff}
+.profile-banner h1{color:white;letter-spacing:-.056em;font-size:clamp(2.3rem,5vw,4rem);line-height:1.04;margin:.12em 0}
+.profile-banner span{color:#c3f792}
+.quick-links a{border:1px solid #eee;border-radius:9px;padding:10px 15px;text-decoration:none;font-weight:700;color:white}
+.quick-links a:last-child{background:#c3f792;border-color:#c3f792;color:#151629}
+.quick-links a:hover{background:white;color:#191a2e}
+.spotlight{margin:0 0 34px;color:#191a2e}
+.spotlight h2,.fields-intro h2{font-size:clamp(1.6rem,3vw,2.5rem);letter-spacing:-.045em;margin:0;line-height:1.2}
+.fields-intro h2{color:white}
+.spotlight>div:first-child{margin-bottom:16px;font-weight:700}
+.project-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.work-tile{position:relative}
+.work-tile a{display:block;text-decoration:none}
+.work-tile video{display:block;width:100%;aspect-ratio:2.36;object-fit:cover;border-radius:13px;background:#18192d}
+.work-tile h3{font-size:clamp(1.42rem,2vw,1.9rem);letter-spacing:-.04em;line-height:1.2;margin:9px 0 3px}
+.work-tile p{font-size:1rem;color:#484961;margin:0;line-height:1.35}
+.work-tile button{position:absolute;right:10px;top:10px;background:#17182ee8;color:white;border:1px solid #ffffff85;width:42px;height:42px;padding:0;border-radius:50%;cursor:pointer;line-height:1}
+.work-tile button:hover,.work-tile button:focus-visible{background:#c3f792;color:#191a2e}
+@media(max-width:760px){.project-wall{grid-template-columns:1fr}.work-tile video{aspect-ratio:1.85}.spotlight>div:first-child{font-size:.86rem}.profile-banner p{font-size:.78rem}.quick-links{gap:8px}.quick-links a{font-size:.88rem;padding:10px}.fields-intro h2{padding-right:90px}}
+.work-tile:nth-child(1) video{object-position:50% 20%}
+.work-tile:nth-child(3) video{object-position:50% 70%}
+.work-tile:nth-child(4) video{object-position:50% 34%}
+@media(max-width:380px){.spotlight>div:first-child{gap:6px;font-size:.78rem}.spotlight h2{font-size:1.35rem}}
