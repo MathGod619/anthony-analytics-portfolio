@@ -1,7 +1,7 @@
 const tiles = document.querySelectorAll('.work-tile');
 const hover = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
 const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-  for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
+  for (const entry of entries) if (!entry.isIntersecting && !entry.target.paused) entry.target.pause();
 });
 for (const tile of tiles) {
   const video = tile.querySelector('video');
@@ -25,9 +25,9 @@ for (const tile of tiles) {
     manual = true;
     if (video.paused) play(); else video.pause();
   };
-  tile.onpointerenter = e => {
-    if (hover.matches && e.pointerType === 'mouse' && !manual && !button.contains(e.target)) play();
+  video.onpointerenter = e => {
+    if (hover.matches && e.pointerType === 'mouse' && !manual) play();
   };
-  tile.onpointerleave = () => { if (!manual) { video.pause(); video.load(); } };
+  tile.onpointerleave = () => { if (!manual && !video.paused) { video.pause(); video.load(); } };
   if (observer) observer.observe(video);
 }
